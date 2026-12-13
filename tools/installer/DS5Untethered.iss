@@ -191,8 +191,7 @@ end;
 // kernel service is fully usable (seen with both usbip-win2 and HidHide after a cold install).
 function NeedsRestart(): Boolean;
 var
-  Renames: TArrayOfString;
-  I: Integer;
+  Renames: String;
 begin
   Result := False;
   if RegKeyExists(HKLM64, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') or
@@ -201,16 +200,11 @@ begin
     Result := True;
     Exit;
   end;
-  if RegValueExists(HKLM64, 'SYSTEM\CurrentControlSet\Control\Session Manager', 'PendingFileRenameOperations') then
-  begin
-    if RegQueryMultiStringValue(HKLM64, 'SYSTEM\CurrentControlSet\Control\Session Manager', 'PendingFileRenameOperations', Renames) then
-      for I := 0 to GetArrayLength(Renames) - 1 do
-        if (Pos('usbip', Lowercase(Renames[I])) > 0) or (Pos('hidhide', Lowercase(Renames[I])) > 0) then
-        begin
-          Result := True;
-          Exit;
-        end;
-  end;
+  // REG_MULTI_SZ comes back as one String with its entries joined by #0 (no array-returning variant exists); a plain
+  // Pos search across the whole thing is enough since we only care whether "usbip" or "hidhide" appears anywhere.
+  if RegQueryMultiStringValue(HKLM64, 'SYSTEM\CurrentControlSet\Control\Session Manager', 'PendingFileRenameOperations', Renames) then
+    if (Pos('usbip', Lowercase(Renames)) > 0) or (Pos('hidhide', Lowercase(Renames)) > 0) then
+      Result := True;
 end;
 
 // In-app update: the app starts Setup with /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOCANCEL /UPDATE=1 after it has
