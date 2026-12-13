@@ -32,6 +32,14 @@
 
 <p align="center"><sub>Unofficial project, not affiliated with Sony. See the <a href="#disclaimer">Disclaimer</a> (<a href="#yasal-uyarı">Yasal uyarı</a>).</sub></p>
 
+> **This is a fork** ([R1V4L-X/ds5-untethered](https://github.com/R1V4L-X/ds5-untethered), from
+> [Midzer00/ds5-untethered](https://github.com/Midzer00/ds5-untethered)). Upstream's installer is deliberately per-user
+> and needs no administrator rights; it does not install `usbip-win2` or HidHide itself, only links to their release
+> pages from its own Setup page. This fork's `DS5Untethered.iss` (see its header comment and
+> `tools/installer/fetch-drivers.ps1`/`install-driver.ps1`) instead bundles and silently installs both drivers as part
+> of Setup, so one `Setup.exe` does everything - at the cost of needing administrator rights for the whole install.
+> Everything else here is unchanged from upstream.
+
 ## English
 
 **App languages:** English, Türkçe, Русский, 简体中文. Want to add yours? See the [translation guide](docs/TRANSLATING.md).

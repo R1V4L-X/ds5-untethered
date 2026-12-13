@@ -7,3 +7,5 @@ captures/
 artifacts/
 TestResults/
 docs/screens/*.png
+# Fork addition: driver installers fetched by tools\installer\fetch-drivers.ps1 (pinned by SHA-256, not committed).
+tools/installer/drivers/

@@ -257,6 +257,11 @@ if (-not $iscc) {
 	Write-Host 'Installer skipped: Inno Setup 6 (ISCC.exe) was not found; only the zip was made (no update.json either).' -ForegroundColor Yellow
 	exit 0
 }
+# Fork addition: the two bundled driver installers (not committed; pinned by SHA-256, see the script).
+& (Join-Path $PSScriptRoot 'installer\fetch-drivers.ps1')
+if ($LASTEXITCODE -ne 0) {
+	Fail 'fetch-drivers.ps1 failed.'
+}
 & $iscc '/Q' "/DAppVersion=$version" "/DAppVersionNumeric=$numericVersion" "/DStagingDir=$staging" "/DOutputDir=$artifacts" $iss
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $setup)) {
 	Fail "Inno Setup failed (exit $LASTEXITCODE)."
