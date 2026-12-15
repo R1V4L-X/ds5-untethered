@@ -146,6 +146,12 @@ foreach ($l in $licenseFiles) {
 	Copy-Item $source (Join-Path $licenses $l[3])
 }
 
+# Fork addition: this build's Setup.exe also installs usbip-win2 and HidHide (tools\installer\fetch-drivers.ps1,
+# tools\installer\DS5Untethered.iss). Their own licence texts are vendored (tiny, unlike the driver installers
+# themselves) at tools\installer\driver-licenses\ and ship next to the app's other third-party licences.
+Copy-Item (Join-Path $PSScriptRoot 'installer\driver-licenses\usbip-win2-LICENSE.txt') (Join-Path $licenses 'usbip-win2-LICENSE.txt')
+Copy-Item (Join-Path $PSScriptRoot 'installer\driver-licenses\HidHide-LICENSE.txt') (Join-Path $licenses 'HidHide-LICENSE.txt')
+
 # --- Contents check ---
 $exe = Join-Path $staging 'Kopru.App.exe'
 if (-not (Test-Path $exe)) {

@@ -48,14 +48,19 @@ HarfBuzzSharp third-party notices and the ANGLE licence.
 xunit, xunit.runner.visualstudio, coverlet.collector, Microsoft.NET.Test.Sdk and Avalonia.Headless.XUnit are used only
 to build and run the tests and are not part of a published build.
 
-## External tools (not bundled)
+## External tools
 
-DS5 Untethered does not include these tools. It only calls them after the user has installed them from their official pages.
+Upstream DS5 Untethered does not include these tools; it only calls them after the user has installed them from their
+official pages. **This fork's combined installer (`tools\installer\DS5Untethered.iss`, "combined-installer" branch)
+is the exception: its Setup.exe bundles and silently installs both**, pinned by version and SHA-256
+(`tools\installer\fetch-drivers.ps1`), which is why it needs administrator rights where upstream's installer does not.
+Their own licence texts are vendored at `tools\installer\driver-licenses\` and copied into a published build's
+`licenses\` folder next to the app's other third-party licences (`tools\publish.ps1`).
 
 | Tool | License | Copyright | Project |
 |---|---|---|---|
-| usbip-win2 | BSD-2-Clause (repository `LICENSE.txt`) | Copyright (c) 2021-2026, Vadym Hrynchyshyn | https://github.com/vadimgrn/usbip-win2 |
-| HidHide | MIT | Nefarius Software Solutions e.U. | https://github.com/nefarius/HidHide |
+| usbip-win2 | BSD-2-Clause (`licenses/usbip-win2-LICENSE.txt`) | Copyright (c) 2021-2026, Vadym Hrynchyshyn | https://github.com/vadimgrn/usbip-win2 |
+| HidHide | MIT (`licenses/HidHide-LICENSE.txt`) | Nefarius Software Solutions e.U. | https://github.com/nefarius/HidHide |
 
 ## Xbox trigger rumble game list
 
